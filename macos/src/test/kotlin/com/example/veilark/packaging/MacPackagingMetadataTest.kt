@@ -17,7 +17,7 @@ class MacPackagingMetadataTest {
     val trust = root.getJSONObject("trusttunnel_client")
 
     assertEquals("1.13.21", singBox.getString("version"))
-    assertEquals("1.1.7", trust.getString("version"))
+    assertEquals("1.3.0", trust.getString("version"))
     assertTrue(singBox.getJSONObject("binarySha256").getString("arm64").matches(HEX_SHA256))
     assertTrue(singBox.getJSONObject("binarySha256").getString("amd64").matches(HEX_SHA256))
     assertTrue(trust.getString("binarySha256").matches(HEX_SHA256))
@@ -75,7 +75,7 @@ class MacPackagingMetadataTest {
   fun helperV7FailsClosedForPidPersistenceAndUnstoppableChild() {
     val helper = File("helper/main.swift").readText()
     val controller = File("src/main/kotlin/com/example/veilark/engine/PrivilegedHelper.kt").readText()
-    assertTrue(controller.contains("const val VERSION = \"7\""))
+    assertTrue(controller.contains("const val VERSION = \"8\""))
     assertTrue(helper.contains("failed to persist engine pid"))
     assertTrue(helper.contains("managed engine did not stop"))
     assertTrue(helper.contains("for _ in 0..<30"))

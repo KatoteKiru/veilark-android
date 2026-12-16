@@ -154,7 +154,7 @@ class PrivilegedHelper(private val paths: EnginePaths) : TunnelController {
     "'" + value.replace("'", "'\"'\"'") + "'"
 
   companion object {
-    const val VERSION = "7"
+    const val VERSION = "8"
     private val versionFile = File("/Library/Application Support/Veilark/helper.version")
     private val installedSingBox = File("/Library/PrivilegedHelperTools/VeilarkEngines/sing-box")
     private val installedTrustTunnel =
