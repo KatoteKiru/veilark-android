@@ -100,7 +100,7 @@ jobs:
           cp "$SOURCE_DMG" "build/ota/$ARTIFACT"
           printf '%s' "$OTA_SIGNING_KEY_B64" | base64 --decode > "$RUNNER_TEMP/veilark-macos-ota.pem"
           chmod 0600 "$RUNNER_TEMP/veilark-macos-ota.pem"
-          NOTES="Veilark $VERSION: системная панель с управлением VPN, Liquid Glass на macOS 26, нативное подтверждение удаления и живые настройки доступности. Улучшена очистка образа обновления при ошибках. / Native VPN toolbar, macOS 26 Liquid Glass, native deletion confirmation, live accessibility settings and updater image cleanup. VPN engines and OTA keys unchanged. Preview, not Apple-notarized."
+          NOTES="Veilark $VERSION для Apple Silicon. Обновили TrustTunnel до 1.3.0. При первой установке обновлённого движка macOS может запросить пароль администратора. / Updated TrustTunnel to 1.3.0. macOS may request administrator approval to replace the installed engine. Preview build without Apple notarization."
           ./gradlew --no-daemon createOtaManifest \
             "-PotaDmg=build/ota/$ARTIFACT" \
             "-PotaManifestOutput=build/ota/manifest.json" \
@@ -171,7 +171,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          NOTES="Veilark $VERSION for Apple Silicon: native VPN toolbar and macOS 26 Liquid Glass chrome, standard fallback on older macOS, native subscription-deletion sheet and live accessibility preferences. Updated disk-image cleanup on updater failures. Existing OTA key, engines and routing retained. Preview: not Apple-notarized; physical-Mac acceptance remains separate."
+          NOTES="Veilark $VERSION для Apple Silicon. Обновили TrustTunnel до 1.3.0. При первой установке обновлённого движка macOS может запросить пароль администратора. / Updated TrustTunnel to 1.3.0. macOS may request administrator approval to replace the installed engine. Preview build without Apple notarization."
           gh release create "$GITHUB_REF_NAME" \
             "build/ota/$ARTIFACT#Veilark $VERSION DMG (ARM64 preview)" \
             "build/ota/manifest.json#Signed macOS OTA manifest" \
